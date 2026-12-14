@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { experience, projects, site, socials, type Project } from "@/lib/data";
+import { experience, shownProjects, site, socials, type Project } from "@/lib/data";
 import { formatSize, getReleases, getStars } from "@/lib/github";
 import { formatDate, getPosts, Post } from "@/lib/posts";
 import { linkIcons } from "@/components/icons";
@@ -27,6 +27,7 @@ async function liveStat(p: Project) {
 }
 
 export default async function Home() {
+  const projects = shownProjects();
   const [posts, stats] = await Promise.all([getPosts(), Promise.all(projects.map(liveStat))]);
   const byYear = posts.reduce<[number, Post[]][]>((acc, post) => {
     const year = post.published.getUTCFullYear();
