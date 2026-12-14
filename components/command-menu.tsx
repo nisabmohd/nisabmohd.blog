@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useToggleTheme } from "./theme-toggle";
-import { projects, socials } from "@/lib/data";
+import { shownProjects, socials } from "@/lib/data";
 
 type Command = { title: string; kind: string; run: () => void };
 
@@ -24,7 +24,7 @@ export default function CommandMenu({
     const ext = (url: string) => () => window.open(url, "_blank", "noopener");
     return [
       { title: "Projects", kind: "Go to", run: go("projects") },
-      ...projects.map((p) => ({
+      ...shownProjects().map((p) => ({
         title: p.palette,
         kind: "Project",
         run: (() => {

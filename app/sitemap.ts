@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { docs, Fmt } from "@/ariadocs";
+import { shownProjects } from "@/lib/data";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = await docs.getPagePaths();
@@ -24,12 +25,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       priority: 1,
     },
-    { url: "https://nisabmohd.com/asusual", lastModified: new Date(), priority: 0.9 },
-    { url: "https://nisabmohd.com/asusual/privacy", lastModified: new Date(), priority: 0.5 },
-    { url: "https://nisabmohd.com/burrow", lastModified: new Date(), priority: 0.9 },
-    { url: "https://nisabmohd.com/burrow/privacy", lastModified: new Date(), priority: 0.5 },
-    { url: "https://nisabmohd.com/unpeep", lastModified: new Date(), priority: 0.9 },
-    { url: "https://nisabmohd.com/unpeep/privacy", lastModified: new Date(), priority: 0.5 },
+    // Each shown app's own page and privacy policy (hidden ones stay out until they launch).
+    ...shownProjects()
+      .map((p) => p.links.find((l) => l.url?.startsWith("/"))?.url)
+      .filter((page): page is string => !!page)
+      .flatMap((page) => [
+        { url: `https://nisabmohd.com${page}`, lastModified: new Date(), priority: 0.9 },
+        { url: `https://nisabmohd.com${page}/privacy`, lastModified: new Date(), priority: 0.5 },
+      ]),
     ...blogSitemaps,
   ];
 }

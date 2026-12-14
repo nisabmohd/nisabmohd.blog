@@ -9,7 +9,7 @@ export const site = {
   shortTagline: "Full-stack engineer building with AI.",
   description:
     "Full-stack engineer building with AI. Projects, experience and writing on React, Next.js, TypeScript and more.",
-  status: "Currently building Burrow",
+  status: "Currently building Unspent",
   ogTags: ["React", "Next.js", "Node.js", "Android", "AI"],
 };
 
@@ -29,7 +29,7 @@ export type ProjectLink = {
 };
 
 export type Project = {
-  id: "unpeep" | "asusual" | "burrow" | "ariadocs";
+  id: "unpeep" | "asusual" | "unspent" | "pillion" | "ariadocs";
   name: string;
   /** Shown when GitHub can't be reached; otherwise `live` builds it. */
   stat: string;
@@ -39,7 +39,12 @@ export type Project = {
   tags: string[];
   links: ProjectLink[];
   palette: string;
+  /** Not shown yet: left out of the home page, the command menu and the sitemap (its pages still open by URL). */
+  hidden?: boolean;
 };
+
+/** The projects people see: everything not `hidden`. */
+export const shownProjects = () => projects.filter((p) => !p.hidden);
 
 export const projects: Project[] = [
   {
@@ -53,13 +58,16 @@ export const projects: Project[] = [
     links: [
       { kind: "playstore", label: "Play Store", soon: true },
       { kind: "github", label: "GitHub", url: "https://github.com/nisabmohd/unpeep" },
-      { kind: "website", label: "About & privacy", url: "/unpeep" },
+      { kind: "website", label: "About", url: "/unpeep" },
     ],
     palette: "Unpeep · Hidden camera finder",
+    hidden: true,
   },
   {
-    id: "burrow",
-    name: "Burrow",
+    // Called Burrow until December 2026. The GitHub repo is still nisabmohd/burrow until it is renamed;
+    // GitHub then redirects the old name, so switch these to nisabmohd/unspent after the rename.
+    id: "unspent",
+    name: "Unspent",
     stat: "Android",
     live: { release: "nisabmohd/burrow" },
     description:
@@ -68,9 +76,23 @@ export const projects: Project[] = [
     links: [
       { kind: "playstore", label: "Play Store", soon: true },
       { kind: "github", label: "GitHub", url: "https://github.com/nisabmohd/burrow" },
-      { kind: "website", label: "About & privacy", url: "/burrow" },
+      { kind: "website", label: "About", url: "/unspent" },
     ],
-    palette: "Burrow · Expense tracker",
+    palette: "Unspent · Expense tracker",
+    hidden: true,
+  },
+  {
+    id: "pillion",
+    name: "Pillion",
+    stat: "Android",
+    live: { release: "nisabmohd/pillion" },
+    description:
+      "Puts Google Maps turn-by-turn and your calls on a Hero motorcycle's Bluetooth console. Start a route in Google Maps, put the phone in your pocket, and ride with the next turn, the distance and your arrival time in front of you. Unofficial, not affiliated with Hero MotoCorp.",
+    tags: ["Kotlin", "Jetpack Compose", "Bluetooth LE", "GPL-3.0"],
+    links: [
+      { kind: "github", label: "GitHub", url: "https://github.com/nisabmohd/pillion" },
+    ],
+    palette: "Pillion · Maps on your bike's console",
   },
   {
     id: "asusual",
@@ -91,7 +113,7 @@ export const projects: Project[] = [
         label: "GitHub",
         url: "https://github.com/nisabmohd/asusual",
       },
-      { kind: "website", label: "About & privacy", url: "/asusual" },
+      { kind: "website", label: "About", url: "/asusual" },
     ],
     palette: "Asusual · Habit tracker",
   },

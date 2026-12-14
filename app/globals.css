@@ -155,7 +155,7 @@ h1.hello {
 .cell[data-l="3"] { background: var(--g3); }
 .cell[data-l="4"] { background: var(--g4); }
 
-/* Burrow preview: safe-to-spend card (Unpeep's room check uses the same card and rows) */
+/* Unspent preview: safe-to-spend card (Unpeep's room check and Pillion's console use the same card and rows) */
 .spend { position: absolute; inset: 14px 14px -10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; transition: transform .3s; }
 .card:hover .spend { transform: translateY(-6px); }
 .spend-label { font-size: 10px; color: var(--subtle); text-transform: uppercase; letter-spacing: .08em; }

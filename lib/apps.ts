@@ -21,15 +21,17 @@ export const asusual: AppInfo = {
   ],
 };
 
-export const burrow: AppInfo = {
-  slug: "burrow",
+// Called Burrow until December 2026; /burrow redirects here (next.config.ts). The repo keeps its old
+// name until it is renamed on GitHub, which then redirects it: switch to nisabmohd/unspent after that.
+export const unspent: AppInfo = {
+  slug: "unspent",
   repo: "nisabmohd/burrow",
-  title: "Burrow: Expense Tracker",
+  title: "Unspent: Expense Tracker",
   color: "#A3294A",
   links: [
     { kind: "playstore", label: "Play Store", soon: true },
     { kind: "github", label: "GitHub", url: "https://github.com/nisabmohd/burrow" },
-    { kind: "website", label: "Privacy policy", url: "/burrow/privacy" },
+    { kind: "website", label: "Privacy policy", url: "/unspent/privacy" },
   ],
 };
 

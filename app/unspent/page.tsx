@@ -8,36 +8,36 @@ import {
   appMetadata,
   midApps,
 } from "@/components/app-page";
-import { burrow } from "@/lib/apps";
+import { unspent } from "@/lib/apps";
 
-// The icon, facts, screenshots, What's new and description come from github.com/nisabmohd/burrow,
+// The icon, facts, screenshots, What's new and description come from github.com/nisabmohd/unspent,
 // rebuilt at most once an hour. The intro, highlights and feature list are written here.
 export const revalidate = 3600;
 
-export const generateMetadata = () => appMetadata(burrow);
+export const generateMetadata = () => appMetadata(unspent);
 
-export default function BurrowPage() {
+export default function UnspentPage() {
   return (
     <main>
-      <AppHeader app={burrow} back={{ href: "/#projects", label: "All projects" }} />
+      <AppHeader app={unspent} back={{ href: "/#projects", label: "All projects" }} />
       <article className="prose">
         <p>
-          <strong>Burrow</strong> is a private expense tracker for Android, made
-          by {midApps.name}. Pay the way you always do: Burrow records the
+          <strong>Unspent</strong> is a private expense tracker for Android, made
+          by {midApps.name}. Pay the way you always do: Unspent records the
           payment from your bank&apos;s message, reminds you of bills and shows
           what is left of your month. It works without an account, and your
           data stays on your phone.
         </p>
 
-        <Screens app={burrow} />
+        <Screens app={unspent} />
 
         <Highlights
-          app={burrow}
+          app={unspent}
           items={[
             {
               icon: "message",
               title: "Payments record themselves",
-              text: "Burrow reads bank SMS and payment app notifications. One tap on its notification saves the payment with its category.",
+              text: "Unspent reads bank SMS and payment app notifications. One tap on its notification saves the payment with its category.",
             },
             {
               icon: "bank",
@@ -57,14 +57,14 @@ export default function BurrowPage() {
           ]}
         />
 
-        <WhatsNew app={burrow} />
+        <WhatsNew app={unspent} />
 
         <h2>Everything it does</h2>
 
         <h3>Recording payments</h3>
         <ul>
           <li>
-            When a bank SMS or payment app notification comes in, Burrow shows
+            When a bank SMS or payment app notification comes in, Unspent shows
             the payment with two likely categories. Tap one to save it, or Edit
             to change it first. It can also save payments by itself.
           </li>
@@ -144,7 +144,7 @@ export default function BurrowPage() {
 
         <h2>Your data</h2>
         <p>
-          Burrow has no account, no ads and no analytics. It reads only
+          Unspent has no account, no ads and no analytics. It reads only
           messages from banks and notifications from payment apps, skips
           one-time passwords and offers, and deletes message text after 30
           days; the payment itself stays. Everything is processed and stored on
@@ -159,12 +159,12 @@ export default function BurrowPage() {
         <p>
           Backups are encrypted with a password you choose and saved to a
           folder you pick or your own Google Drive. The details are in the{" "}
-          <Link href="/burrow/privacy">privacy policy</Link>.
+          <Link href="/unspent/privacy">privacy policy</Link>.
         </p>
 
         <h2>Free and open source</h2>
         <p>
-          Burrow is free under the GNU GPL v3. The code, issues and releases
+          Unspent is free under the GNU GPL v3. The code, issues and releases
           are on <a href="https://github.com/nisabmohd/burrow">GitHub</a>, and
           it runs on Android 8.0 and later. It is coming to Google Play soon.
         </p>

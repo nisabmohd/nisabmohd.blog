@@ -33,7 +33,7 @@ function AsusualPreview() {
   );
 }
 
-function BurrowPreview() {
+function UnspentPreview() {
   return (
     <div className="spend" aria-hidden="true">
       <span className="spend-label">Safe to spend today</span>
@@ -85,6 +85,30 @@ function UnpeepPreview() {
   );
 }
 
+function PillionPreview() {
+  return (
+    <div className="spend" aria-hidden="true">
+      <span className="spend-label">On your console now</span>
+      <span className="spend-amt">↱ 350 m</span>
+      <span className="txn">
+        <span>Turn right</span>
+        <small>Google Maps</small>
+        <b>ETA 6:42</b>
+      </span>
+      <span className="txn">
+        <span>Call · Amma</span>
+        <small>handlebar</small>
+        <b>Answer</b>
+      </span>
+      <span className="txn">
+        <span>Phone battery</span>
+        <small>alert</small>
+        <b>64%</b>
+      </span>
+    </div>
+  );
+}
+
 function AriaDocsPreview() {
   return (
     <div className="docs" aria-hidden="true">
@@ -124,6 +148,7 @@ function AriaDocsPreview() {
 export const previews: Record<Project["id"], () => React.JSX.Element> = {
   unpeep: UnpeepPreview,
   asusual: AsusualPreview,
-  burrow: BurrowPreview,
+  unspent: UnspentPreview,
+  pillion: PillionPreview,
   ariadocs: AriaDocsPreview,
 };
